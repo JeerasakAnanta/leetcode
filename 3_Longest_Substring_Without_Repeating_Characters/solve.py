@@ -31,38 +31,23 @@ class Solution:
         int: The length of the longest substring without duplicate characters.
     """
 
-    def lengthOfLongestSubstring(self, s: str) -> int:
-        """
-        The function takes a string s and returns the length of the longest substring
-        without duplicate characters.
-        """
-        # The number of characters in the string
-        num_of_str = len(s)
+    def length_of_longest_substring(s: str) -> int:
+        char_set = set()
+        left = 0
+        max_length = 0
 
-        # The result of the longest substring without duplicate characters
-        res = 0
+        for right in range(len(s)):
+            while s[right] in char_set:
+                char_set.remove(s[left])
+                left += 1
+            char_set.add(s[right])
+            max_length = max(max_length, right - left + 1)
 
-        # Iterate over the string
-        for i in range(num_of_str):
-            # A boolean array to store the characters we have seen
-            vis = [False] * 26
-
-            # Iterate over the string from i to the end
-            for j in range(i, num_of_str):
-                # If we have seen the character before, break the loop
-                if vis[ord(s[j]) - ord("a")]:
-                    break
-                # If not, mark the character as seen
-                else:
-                    vis[ord(s[j]) - ord("a")] = True
-                    # Update the result if we have seen a longer substring
-                    res = max(res, j - i + 1)
-        # Return the result
-        return res
+        return max_length
 
 
 test = Solution()
-print(test.lengthOfLongestSubstring("abcabcbb"))  # 3
-print(test.lengthOfLongestSubstring("bbbbb"))  #  1
-print(test.lengthOfLongestSubstring("pwwkew"))  #  3
-print(test.lengthOfLongestSubstring("geeksforgeeks"))  #  7
+print(test.length_of_longest_substring("abcabcbb"))  # 3
+print(test.length_of_longest_substring("bbbbb"))  #  1
+print(test.length_of_longest_substring("pwwkew"))  #  3
+print(test.length_of_longest_substring("geeksforgeeks"))  #  7
